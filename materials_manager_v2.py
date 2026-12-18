@@ -91,6 +91,10 @@ except json.JSONDecodeError as e:
     print(f"材料文件格式错误：{e}")
     raise SystemExit(1)
 
+except TypeError as e:
+    print(e)
+    raise SystemExit(1)
+
 except ValueError as e:
     print(e)
     raise SystemExit(1)
@@ -98,8 +102,11 @@ except ValueError as e:
 
 # 查找材料错误捕获
 try:
-    found_material = find_material("干挂石材", materials)
-    # print(material_name)
+    found_material = find_material("none", materials)
+    if found_material is None:
+        print("未找到需要的材料")
+    else:
+        print(f"{found_material.name}的价格是：{found_material.price_per_m2}元/㎡")
 
 except ValueError as e:
     print(e)
@@ -110,7 +117,7 @@ except TypeError as e:
 
 # 添加材料错误捕获
 try:
-    result = add_material(materials, {"name": "防火岩棉", "system": "辅材", "price_per_m2": 260, "density": 100, "thickness_mm": 100})
+    result = add_material(materials, {"name": "硅酮耐候密封胶", "system": "辅材", "price_per_m2": 36, "density": "none", "thickness_mm": "none"})
 
     if result:
         try:

@@ -1,5 +1,3 @@
-README 草稿
-
 # 幕墙材料管理系统（Facade-AI-Assistant）
 
 一个用 Python 写的幕墙/外墙材料数据管理小系统：材料数据存放在 JSON 文件里，程序负责加载、按名称查询、新增材料（带重名校验），并把修改保存回文件，形成完整的持久化闭环。
@@ -30,7 +28,7 @@ README 草稿
 
 ## 运行
 
-需要 Python 3.10+，无第三方依赖。
+需要 Python 3.10+，无第三方依赖，初次运行需要自己添加数组格式JSON文件。
 
 ```
 python materials_manager_v2.py
